@@ -1,0 +1,146 @@
+/* Couleurs : le thème sombre remplace seulement ces variables */
+body {
+  --bg: #f3f5f9;
+  --card: #ffffff;
+  --text: #1c2536;
+  --muted: #5d6880;
+  --border: #dde2ec;
+  --primary: #1f5fbf;
+  --sidebar: #0f1b33;
+}
+
+body.dark {
+  --bg: #0b1424;
+  --card: #14213a;
+  --text: #e7ecf5;
+  --muted: #9dabc4;
+  --border: #26365a;
+  --primary: #2f6fd0;
+  --sidebar: #081020;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1 { font-size: 1.6rem; margin: 0 0 20px; }
+h2 { font-size: 1.1rem; margin: 0 0 14px; }
+a { color: var(--primary); }
+body.dark a { color: #8db8ff; }
+
+/* Structure : menu + contenu */
+.layout { display: flex; min-height: 100vh; }
+.content { flex: 1; min-width: 0; padding: 28px; }
+
+.sidebar {
+  width: 230px;
+  padding: 24px 14px;
+  display: flex;
+  flex-direction: column;
+  background: var(--sidebar);
+  color: #ffffff;
+}
+.sidebar nav { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+.sidebar nav a,
+body.dark .sidebar nav a {
+  padding: 10px 12px;
+  border-radius: 6px;
+  color: #c6d0e4;
+  text-decoration: none;
+}
+.sidebar nav a:hover { background: #1b2b4d; }
+.sidebar nav a.active { background: #1f5fbf; color: #ffffff; }
+.logo { padding: 0 12px; margin-bottom: 24px; font-size: 1.2rem; }
+.sidebar-footer { padding: 0 12px; }
+
+/* Cartes */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.stats, .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 20px;
+}
+.grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.stat-title { margin: 0; color: var(--muted); }
+.stat-value { margin: 6px 0 0; font-size: 1.7rem; font-weight: 600; }
+
+/* Tableaux */
+.table-wrapper { overflow-x: auto; }
+table { width: 100%; min-width: 560px; border-collapse: collapse; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-size: 0.85rem; }
+.badge { padding: 3px 10px; border-radius: 10px; font-size: 0.85rem; }
+.buy { background: #d9f2e3; color: #14663a; }
+.sell { background: #fbe0de; color: #97251c; }
+
+/* Formulaires */
+label { display: block; margin: 10px 0 5px; font-size: 0.9rem; color: var(--muted); }
+input, select, textarea {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0 16px;
+}
+.inline-form { display: flex; align-items: flex-end; gap: 12px; }
+.inline-form div { flex: 1; }
+
+/* Boutons */
+button, .btn { font: inherit; cursor: pointer; }
+.btn, .btn-danger, .btn-light, .btn-side {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  text-decoration: none;
+}
+.btn, body.dark a.btn { background: var(--primary); color: #ffffff; }
+.btn:disabled { opacity: 0.6; }
+form > .btn { margin-top: 16px; }
+.inline-form > .btn { margin-top: 0; }
+.btn-danger { background: transparent; border-color: #c0392b; color: #c0392b; }
+body.dark .btn-danger { border-color: #ff8f85; color: #ff8f85; }
+.btn-light { background: transparent; border-color: var(--border); color: var(--text); }
+.btn-side { width: 100%; margin-top: 8px; background: transparent; border-color: #34466e; color: #ffffff; }
+.actions { display: flex; gap: 10px; }
+form .actions { margin-top: 16px; }
+
+/* Messages */
+.message { padding: 10px 14px; border-radius: 6px; }
+.error { background: #fbe0de; color: #97251c; }
+.success { background: #d9f2e3; color: #14663a; }
+.empty, .hint, .subtitle { color: var(--muted); }
+
+/* Connexion et inscription */
+.auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.auth-card { width: 100%; max-width: 400px; }
+.auth-card .btn { width: 100%; text-align: center; }
+
+/* Petits écrans : le menu passe au-dessus du contenu */
+@media (max-width: 800px) {
+  .layout { flex-direction: column; }
+  .sidebar { width: 100%; padding: 14px; }
+  .sidebar nav { flex-direction: row; flex-wrap: wrap; }
+  .logo { margin-bottom: 10px; }
+  .content { padding: 16px; }
+}
