@@ -3,9 +3,9 @@
 Application web de gestion financière et de suivi des investissements en cryptomonnaies.
 Mini-projet MERN (MongoDB, Express, React, Node.js).
 
-- **Application (Vercel)** : _À COMPLÉTER_
-- **API (Render)** : _À COMPLÉTER_
-- **Auteur** : _À COMPLÉTER_
+- **Application (Vercel)** : https://fintrack-crypto.vercel.app
+- **API (Render)** : https://fintrack-crypto.onrender.com/api/health
+- **Auteur** : Mohamed Jegham
 
 ![Tableau de bord](docs/captures/03-tableau-de-bord.png)
 
